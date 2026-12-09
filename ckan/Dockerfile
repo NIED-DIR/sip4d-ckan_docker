@@ -11,11 +11,10 @@ COPY --chown=ckan:ckan-sys setup/ckan_harvester_run.sh ${APP_DIR}/ckan_harvester
 RUN chmod +x ${APP_DIR}/ckan_harvester_run.sh
 
 ### Harvester ###
-RUN pip3 install -e 'git+https://github.com/ckan/ckanext-harvest.git@v1.6.1#egg=ckanext-harvest' && \
-    pip3 install -r ${APP_DIR}/src/ckanext-harvest/pip-requirements.txt
+RUN pip3 install -e 'git+https://github.com/ckan/ckanext-harvest.git@v1.6.3#egg=ckanext-harvest'
 
 ### Spatial ###
-RUN pip3 install -e 'git+https://github.com/ckan/ckanext-spatial.git@v2.3.1#egg=ckanext-spatial' && \
+RUN pip3 install -e 'git+https://github.com/ckan/ckanext-spatial.git@v2.3.3#egg=ckanext-spatial' && \
     pip3 install -r ${APP_DIR}/src/ckanext-spatial/requirements.txt
 
 ### SIP4D ###
