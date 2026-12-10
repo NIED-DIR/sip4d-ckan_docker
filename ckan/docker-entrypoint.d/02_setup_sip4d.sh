@@ -27,3 +27,16 @@ ckan config-tool $CKAN_INI "ckanext.sip4d.logo_width_percent = 55"
 ckan config-tool $CKAN_INI "ckanext.sip4d.show_search_div_flag = true"
 ckan config-tool $CKAN_INI "ckanext.sip4d.search_item_list = title:タイトル notes:説明 author:著作者 tags:タグ disaster_name:災害名 res_format:データ形式 code:情報種別コード"
 ckan config-tool $CKAN_INI "ckanext.sip4d.pass_phrase = sip4d-ckan"
+case "${CKANEXT__SIP4D__LOGO:-}" in
+  master)
+    ckan config-tool $CKAN_INI "ckanext.sip4d.logo_path = /images/logo_SIP4D-CKAN_M.svg"
+    ;;
+  drill)
+    ckan config-tool $CKAN_INI "ckanext.sip4d.logo_path = /images/logo_SIP4D-CKAN_D.svg"
+    ;;
+  normal)
+    ckan config-tool $CKAN_INI "ckanext.sip4d.logo_path = /images/logo_SIP4D-CKAN_01.svg"
+    ;;
+  *)
+    ;;
+esac

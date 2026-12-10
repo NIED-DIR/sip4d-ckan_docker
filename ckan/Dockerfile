@@ -6,7 +6,7 @@ RUN echo $TZ > /etc/timezone
 COPY --chown=ckan-sys:ckan-sys docker-entrypoint.d/* /docker-entrypoint.d/
 COPY --chown=ckan-sys:ckan-sys setup/start_ckan.sh.override ${APP_DIR}/start_ckan.sh
 COPY --chown=ckan-sys:ckan-sys setup/ckan_harvesting.conf /etc/supervisor/conf.d/ckan_harvesting.conf
-# ハーベスターを5分ごとに実行する(ckan_harvest_run.shはsupervisorで実行される)
+# ハーベスターを1分ごとに実行する(ckan_harvest_run.shはsupervisorで実行される)
 COPY --chown=ckan:ckan-sys setup/ckan_harvester_run.sh ${APP_DIR}/ckan_harvester_run.sh
 RUN chmod +x ${APP_DIR}/ckan_harvester_run.sh
 
