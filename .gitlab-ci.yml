@@ -20,7 +20,7 @@ build:
     - printf '%s' "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" --username "$CI_REGISTRY_USER" --password-stdin
 
     # core
-    - docker build -f ckan/Dockerfile -t "$CI_REGISTRY_IMAGE/ckan-core:$CI_COMMIT_SHORT_SHA" .
+    - docker build -f ckan/Dockerfile -t "$CI_REGISTRY_IMAGE/ckan-core:$CI_COMMIT_SHORT_SHA" ckan/
     - docker tag "$CI_REGISTRY_IMAGE/ckan-core:$CI_COMMIT_SHORT_SHA" "$CI_REGISTRY_IMAGE/ckan-core:latest"
     - docker push "$CI_REGISTRY_IMAGE/ckan-core:$CI_COMMIT_SHORT_SHA"
     - docker push "$CI_REGISTRY_IMAGE/ckan-core:latest"       
