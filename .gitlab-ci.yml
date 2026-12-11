@@ -1,0 +1,29 @@
+stages:
+  - build
+
+variables:
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+
+build:
+  stage: build
+  tags:
+    - docker-build
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    GIT_SUBMODULE_STRATEGY: recursive
+  script:
+    - docker info
+    - printf '%s' "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" --username "$CI_REGISTRY_USER" --password-stdin
+
+    # core
+    - docker build -f ckan/Dockerfile -t "$CI_REGISTRY_IMAGE/ckan-core:$CI_COMMIT_SHORT_SHA" .
+    - docker tag "$CI_REGISTRY_IMAGE/ckan-core:$CI_COMMIT_SHORT_SHA" "$CI_REGISTRY_IMAGE/ckan-core:latest"
+    - docker push "$CI_REGISTRY_IMAGE/ckan-core:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/ckan-core:latest"       
+
+  only:
+    - main
